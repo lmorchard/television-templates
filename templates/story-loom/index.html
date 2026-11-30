@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story Loom</title>
+  <link rel="stylesheet" href="/canonical/v2/styles.css?authoredForAppVersion=1.6.1">
+  <script type="module" src="/canonical/v2/components.js"></script>
+  <link rel="stylesheet" href="./loom.css">
+  <script type="module" src="./loom.js"></script>
+</head>
+<body>
+  <!-- Top Masthead -->
+  <header class="loom-header">
+    <div class="title-group">
+      <h1 id="loom-title"><tv-icon name="grid"></tv-icon> Story Loom</h1>
+      <p class="subtitle" id="loom-subtitle">Spatial Narrative Braid Board & Carrier Bag</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span id="status-text">Connecting to Television…</span>
+      </div>
+      <button type="button" id="export-btn" class="btn-action" title="Compile narrative markdown">
+        <tv-icon name="download"></tv-icon> Export
+      </button>
+    </div>
+  </header>
+
+  <!-- Quick Spark / Fragment Bar -->
+  <form class="spark-bar" id="spark-form">
+    <textarea id="spark-input" rows="3" placeholder="Drop an associative spark, dialogue scrap, or scene beat…" required></textarea>
+    <div class="spark-controls">
+      <select id="spark-strand" aria-label="Target Strand">
+        <option value="carrier-bag">🎒 The Carrier Bag (Unplaced)</option>
+      </select>
+      <button type="submit" class="btn-primary"><tv-icon name="add"></tv-icon> Dump Spark</button>
+    </div>
+  </form>
+
+  <!-- Parallel Braid Lanes -->
+  <main class="braid-lanes" id="braid-lanes">
+    <!-- Populated dynamically by loom.js -->
+  </main>
+
+  <!-- Carrier Bag (Unplaced Hopper) -->
+  <section class="carrier-bag-section">
+    <div class="carrier-bag-header">
+      <div class="carrier-bag-title">
+        <tv-icon name="bookmark"></tv-icon> The Carrier Bag (Unplaced Sparks & Scraps)
+      </div>
+      <span class="lane-count" id="carrier-bag-count">0 scraps</span>
+    </div>
+    <div class="cards-track empty-drop" id="carrier-bag-track" data-strand="carrier-bag">
+      <!-- Unplaced scraps appear here -->
+    </div>
+  </section>
+
+  <!-- Slide-Over Card Detail Drawer -->
+  <aside class="detail-drawer" id="detail-drawer">
+    <div class="drawer-header">
+      <h3>Edit Story Card</h3>
+      <button type="button" id="close-drawer" aria-label="Close drawer"><tv-icon name="close"></tv-icon></button>
+    </div>
+    <form class="drawer-body" id="card-detail-form">
+      <div class="form-group">
+        <label for="edit-title">Scene / Fragment Title</label>
+        <input id="edit-title" required>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <div class="form-group" style="flex: 1;">
+          <label for="edit-strand">Narrative Strand</label>
+          <select id="edit-strand">
+            <option value="carrier-bag">🎒 The Carrier Bag</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label for="edit-phase">Phase / Milestone</label>
+          <select id="edit-phase">
+            <option value="prequel">Prequel / Flash Seed</option>
+            <option value="phase-1">Phase 1: Parallel Crises</option>
+            <option value="phase-2">Phase 2: Unseen Connection</option>
+            <option value="phase-3">Phase 3: Convergence</option>
+            <option value="unplaced">Unplaced</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <div class="form-group" style="flex: 1;">
+          <label for="edit-pov">POV Character</label>
+          <input id="edit-pov" placeholder="e.g. Character A, B, or Shared">
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label for="edit-status">Status</label>
+          <select id="edit-status">
+            <option value="spark">💡 Spark</option>
+            <option value="rough-draft">📝 Rough Draft</option>
+            <option value="finished">✨ Finished / Polished</option>
+            <option value="planned">⏳ Planned</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-summary">Plot Beat / Sensory Summary</label>
+        <textarea id="edit-summary" rows="3" placeholder="What happens here? What are the sensory stakes?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-text">Draft Fragment / Dialogue Notes</label>
+        <textarea id="edit-text" rows="8" placeholder="Paste dialogue scraps, rough lines, or notes..."></textarea>
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" id="delete-card-btn" class="btn-danger">
+          <tv-icon name="delete"></tv-icon> Delete
+        </button>
+        <button type="submit" class="btn-primary">
+          <tv-icon name="check"></tv-icon> Save Changes
+        </button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Export Dialog -->
+  <dialog id="export-dialog" class="tv-dialog">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h3>Compiled Narrative Outline</h3>
+        <button type="button" id="close-export-dialog" aria-label="Close dialog"><tv-icon name="close"></tv-icon></button>
+      </div>
+      <p class="dialog-hint">Cards compiled by Phase and Strand in markdown format:</p>
+      <textarea id="export-content" rows="18" readonly></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="copy-export-btn" class="btn-primary"><tv-icon name="copy"></tv-icon> Copy Markdown</button>
+        <button type="button" id="dismiss-export-btn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

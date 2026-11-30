@@ -1,0 +1,65 @@
+{
+  "name": "Story Loom",
+  "description": "A spatial visual loom and card board for authoring and assembling braided, multi-strand narratives.",
+  "version": "1.0.0",
+  "display": {
+    "width": 1100,
+    "height": 770,
+    "fullScreen": true
+  },
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "dataSchema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "Narrative title / project name."
+      },
+      "subtitle": {
+        "type": "string",
+        "description": "Arc subtitle or thematic framing."
+      },
+      "strands": {
+        "type": "array",
+        "description": "Configurable narrative strands (parallel plotlines / characters).",
+        "items": {
+          "type": "object",
+          "required": ["id", "name"],
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "icon": { "type": "string" }
+          }
+        }
+      },
+      "cards": {
+        "type": "object",
+        "description": "Collection of story cards, keyed by card ID.",
+        "additionalProperties": {
+          "type": "object",
+          "required": ["title"],
+          "properties": {
+            "title": { "type": "string" },
+            "strand": { "type": "string" },
+            "phase": { "type": "string" },
+            "pov": { "type": "string" },
+            "status": { "type": "string" },
+            "words": { "type": "number" },
+            "summary": { "type": "string" },
+            "text": { "type": "string" },
+            "tags": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "order": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}

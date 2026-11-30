@@ -1,0 +1,52 @@
+{
+  "title": "Story Loom",
+  "subtitle": "Spatial Narrative Braid Board & Carrier Bag",
+  "strands": [
+    {
+      "id": "strand-a",
+      "name": "🌿 Strand A (Character / Thread A)",
+      "icon": "🌿"
+    },
+    {
+      "id": "strand-b",
+      "name": "⚔️ Strand B (Character / Thread B)",
+      "icon": "⚔️"
+    },
+    {
+      "id": "strand-c",
+      "name": "🍄 Strand C (Character / Thread C)",
+      "icon": "🍄"
+    },
+    {
+      "id": "convergence",
+      "name": "🏰 Convergence (Climax / Synthesis)",
+      "icon": "🏰"
+    }
+  ],
+  "cards": {
+    "card_starter_1": {
+      "title": "Opening Scene Seed",
+      "strand": "strand-a",
+      "phase": "prequel",
+      "pov": "Protagonist",
+      "status": "spark",
+      "words": 42,
+      "summary": "An initial incident establishes the sensory environment and underlying tension before the main crisis begins.",
+      "text": "The wind carried the smell of damp pine needles and distant ozone. Nothing was broken yet, but the stillness felt borrowed.",
+      "tags": ["inciting-incident", "sensory"],
+      "order": 10
+    },
+    "card_starter_2": {
+      "title": "Unplaced Dialogue Scrap",
+      "strand": "carrier-bag",
+      "phase": "unplaced",
+      "pov": "Unassigned",
+      "status": "spark",
+      "words": 28,
+      "summary": "A thematic exchange waiting to find its proper scene home.",
+      "text": "'We aren't building a fortress to survive the winter,' she said. 'We're building an arbor so whatever comes next has something to climb.'",
+      "tags": ["dialogue", "thematic"],
+      "order": 10
+    }
+  }
+}

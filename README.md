@@ -17,6 +17,14 @@ An interactive 3D CAD inspection and calibration workbench:
 - **Bi-directional Measurements Panel:** Real-time synchronized numeric fields bound to Television's JSON store (`/measurements`).
 - **Closed-Loop Regeneration:** Honest `buildRequest` contract. When the operator hits **Regenerate**, the viewer logs a build request; when an agent or builder updates `/buildRequest/status` to `"built"`, the viewer hot-reloads the geometry without a page refresh.
 
+### 2. `story-loom` (v1.0.0)
+A spatial, Nabokov-style visual loom and Tinderbox-inspired card board for authoring and assembling braided, multi-strand narratives:
+- **Quick Spark Hopper:** Top-of-page text bar to immediately dump dialogue scraps or sensory observations into any strand or the Carrier Bag.
+- **Parallel Braid Lanes:** Configurable horizontal lanes for tracking parallel character threads and story arcs.
+- **The Carrier Bag:** Holding area for unplaced ideas, thematic invariants, and dialogue notes waiting for a timeline home.
+- **Slide-Over Detail Drawer:** Full editor for titles, POV, phases (`prequel`, `phase-1`, `phase-2`, `phase-3`, `unplaced`), status (`spark`, `rough-draft`, `finished`, `planned`), and draft text.
+- **Compiled Markdown Export:** One-click export compiling the entire braided manuscript in order of Phase and Strand.
+
 ---
 
 ## Installation
