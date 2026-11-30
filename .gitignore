@@ -1,0 +1,14 @@
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor artifacts
+*~
+*.swp
+.vscode/
+.idea/
+
+# Node & logs
+node_modules/
+npm-debug.log*
+*.log

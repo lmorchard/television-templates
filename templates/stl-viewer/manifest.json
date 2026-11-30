@@ -1,0 +1,118 @@
+{
+  "name": "STL viewer",
+  "description": "An orbitable 3D model with standard views and a measurement panel.",
+  "version": "1.1.0",
+  "display": {
+    "width": 900,
+    "height": 640
+  },
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "dataSchema": {
+    "type": "object",
+    "properties": {
+      "modelPath": {
+        "type": "string",
+        "description": "Path to the STL, relative to this artifact's folder."
+      },
+      "modelUrl": {
+        "type": "string",
+        "description": "Explicit URL to the STL. Takes precedence over modelPath."
+      },
+      "layers": {
+        "type": "array",
+        "description": "Optional multi-mesh layers. When omitted, viewer loads single model from modelPath/modelUrl.",
+        "items": {
+          "type": "object",
+          "required": ["key", "name", "path"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "Unique key for this layer."
+            },
+            "name": {
+              "type": "string",
+              "description": "Display name in the layers list."
+            },
+            "path": {
+              "type": "string",
+              "description": "Path to the STL mesh relative to artifact directory."
+            },
+            "color": {
+              "type": ["string", "number"],
+              "description": "Hex color code (e.g. 0xd28a42 or '#d28a42')."
+            },
+            "opacity": {
+              "type": "number",
+              "description": "Material opacity from 0.0 to 1.0."
+            },
+            "transparent": {
+              "type": "boolean",
+              "description": "Whether material supports transparency."
+            },
+            "visible": {
+              "type": "boolean",
+              "description": "Initial layer visibility."
+            },
+            "explode": {
+              "type": "array",
+              "description": "Relative [x, y, z] direction vector for exploded view.",
+              "items": { "type": "number" },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        }
+      },
+      "title": {
+        "type": "string",
+        "description": "Shown in the viewer's corner. Names the object."
+      },
+      "units": {
+        "type": "string",
+        "description": "Unit label for dimensions and measurements, e.g. mm."
+      },
+      "dimensionDecimals": {
+        "type": "number",
+        "description": "Decimal places for the model's bounding-box size. Default 1."
+      },
+      "measurementFields": {
+        "type": "array",
+        "description": "Editable numeric fields in the side panel. Values live under a separate `measurements` object, keyed by each field's `key`.",
+        "items": {
+          "type": "object",
+          "required": ["key", "label"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "Key under the `measurements` object."
+            },
+            "label": {
+              "type": "string",
+              "description": "Field label."
+            },
+            "step": {
+              "type": "number",
+              "description": "Increment for arrow keys and spinners. Default 0.1."
+            }
+          }
+        }
+      },
+      "measurements": {
+        "type": "object",
+        "description": "Stored values, keyed by each measurement field's `key`. Written by the viewer as you type.",
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "notes": {
+        "type": "string",
+        "description": "Optional remark under the measurement panel."
+      }
+    }
+  }
+}
